@@ -1,0 +1,97 @@
+{
+  "online": [
+    {
+      "name": "Lucidchart",
+      "url": "https://www.lucidchart.com/pages/pt"
+    },
+    {
+      "name": "Portugol.dev",
+      "url": "https://portugol.dev/"
+    },
+    {
+      "name": "EdBlocks",
+      "url": "https://www.edblocksapp.com/v2/"
+    },
+    {
+      "name": "Eddy.app / EdPy",
+      "url": "https://www.edpyapp.com/v2/"
+    },
+    {
+      "name": "EdScratch",
+      "url": "https://www.edscratchapp.com/v2/"
+    },
+    {
+      "name": "Draw.io",
+      "url": "https://app.diagrams.net/"
+    },
+    {
+      "name": "Google Workspace",
+      "url": "https://workspace.google.com/"
+    },
+    {
+      "name": "RemoveBG",
+      "url": "https://www.remove.bg/"
+    },
+    {
+      "name": "Canva",
+      "url": "https://www.canva.com/"
+    },
+    {
+      "name": "WordPress",
+      "url": "https://wordpress.com/"
+    },
+    {
+      "name": "Tilda",
+      "url": "https://tilda.cc/"
+    },
+    {
+      "name": "Wix",
+      "url": "https://pt.wix.com/"
+    },
+    {
+      "name": "W3Schools",
+      "url": "https://www.w3schools.com/"
+    },
+    {
+      "name": "KanbanFlow",
+      "url": "https://kanbanflow.com/"
+    },
+    {
+      "name": "Google Sheets",
+      "url": "https://sheets.google.com/"
+    },
+    {
+      "name": "Google Docs",
+      "url": "https://docs.google.com/"
+    },
+    {
+      "name": "Google Forms",
+      "url": "https://forms.google.com/"
+    },
+    {
+      "name": "Google Slides",
+      "url": "https://slides.google.com/"
+    },
+    {
+      "name": "DBDesigner.io",
+      "url": "https://www.dbdesigner.net/"
+    },
+    {
+      "name": "OnlineGDB",
+      "url": "https://www.onlinegdb.com/"
+    },
+    {
+      "name": "MicroStudio",
+      "url": "https://microstudio.dev/"
+    },
+    {
+      "name": "Miro",
+      "url": "https://miro.com/"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://br.linkedin.com/"
+    }
+  ],
+  "custom": []
+}

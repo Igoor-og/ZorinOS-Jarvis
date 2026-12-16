@@ -1,0 +1,77 @@
+{
+  "geany": {
+    "paths": [
+      ".config/geany"
+    ],
+    "exclude": [
+      "*.log",
+      "cache",
+      "tmp"
+    ]
+  },
+  "bluej": {
+    "paths": [
+      ".bluej"
+    ],
+    "exclude": [
+      "*.log",
+      "cache",
+      "tmp"
+    ]
+  },
+  "libreoffice": {
+    "paths": [
+      ".config/libreoffice"
+    ],
+    "exclude": [
+      "*.lock",
+      "cache",
+      "tmp"
+    ]
+  },
+  "sublime-text": {
+    "paths": [
+      ".config/sublime-text"
+    ],
+    "exclude": [
+      "*.lock",
+      "cache",
+      "tmp"
+    ]
+  },
+  "codium": {
+    "paths": [
+      ".config/VSCodium/User"
+    ],
+    "exclude": [
+      "*.log",
+      "workspaceStorage",
+      "History",
+      "Cache",
+      "Cookies",
+      "Login Data"
+    ]
+  },
+  "beekeeper-studio": {
+    "paths": [
+      ".config/beekeeper-studio"
+    ],
+    "exclude": [
+      "*.log",
+      "Cache",
+      "Cookies",
+      "Local Storage"
+    ]
+  },
+  "postman": {
+    "paths": [
+      ".config/Postman"
+    ],
+    "exclude": [
+      "*.log",
+      "Cache",
+      "Cookies",
+      "Local Storage"
+    ]
+  }
+}

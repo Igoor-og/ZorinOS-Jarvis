@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "applications": [
+    {
+      "id": "cisco-it-essentials",
+      "name": "Cisco IT Essentials Virtual Desktop PC & Laptop v4.0",
+      "category": "Programação educacional",
+      "method": "assisted",
+      "description": "Aplicativo educacional legado Windows; requer mídia original e teste de compatibilidade.",
+      "status": "assisted",
+      "install_note": "O Cisco IT Essentials Virtual Desktop v4.0 é um aplicativo legado. Não há pacote Linux oficial atual confirmado. É necessário fornecer a mídia original e avaliar compatibilidade via Wine/Windows."
+    },
+    {
+      "id": "intel-defect-simulator",
+      "name": "Simulador de Defeitos da Intel",
+      "category": "Programação educacional",
+      "method": "assisted",
+      "description": "Aplicativo educacional legado; requer identificação da versão e mídia original.",
+      "status": "assisted",
+      "install_note": "Não foi possível confirmar uma distribuição Linux oficial confiável para o Simulador de Defeitos da Intel. É necessário identificar a versão e usar a mídia original; não será baixado executável de terceiros."
+    },
+    {
+      "id": "visualg",
+      "name": "VisualG 3.16",
+      "category": "Programação educacional",
+      "method": "assisted",
+      "description": "Aplicativo legado Windows; requer arquivo original e camada Wine para tentativa de execução no Linux.",
+      "status": "assisted",
+      "download_page": "https://visualg3.com.br/",
+      "install_note": "O VisualG 3.16 é legado e foi distribuído para Windows. Envie/coloque o instalador original para que o JARVIS possa orientar a execução via Wine. Não existe instalador Linux nativo confirmado."
+    },
+    {
+      "id": "libreoffice",
+      "name": "LibreOffice",
+      "category": "Escritório",
+      "method": "apt",
+      "description": "Suíte de escritório.",
+      "package": "libreoffice",
+      "status": "catalogued",
+      "desktop_id": "libreoffice-startcenter.desktop"
+    },
+    {
+      "id": "libreoffice-base",
+      "name": "LibreOffice Base",
+      "category": "Banco de dados",
+      "method": "apt",
+      "description": "Componente do LibreOffice; normalmente instalado com libreoffice-base.",
+      "package": "libreoffice-base",
+      "status": "catalogued",
+      "desktop_id": "libreoffice-startcenter.desktop"
+    },
+    {
+      "id": "xampp",
+      "name": "XAMPP",
+      "category": "Banco de dados",
+      "method": "assisted",
+      "description": "Instalação assistida: o portal oficial nem sempre publica instalador Linux atual junto com o Windows.",
+      "status": "assisted",
+      "download_page": "https://www.apachefriends.org/pt_br/download.html",
+      "install_note": "O XAMPP Linux deve ser obtido no portal oficial. A página atual pode não oferecer um instalador Linux equivalente à versão Windows. Não baixei executável de espelho não verificado."
+    },
+    {
+      "id": "phpmyadmin",
+      "name": "phpMyAdmin",
+      "category": "Banco de dados",
+      "method": "apt",
+      "description": "Componente web instalado pelo APT; requer Apache/PHP e MySQL ou MariaDB configurados.",
+      "status": "assisted",
+      "package": "phpmyadmin",
+      "no_desktop": true
+    },
+    {
+      "id": "sublime-text",
+      "name": "Sublime Text",
+      "category": "Desenvolvimento",
+      "method": "apt_repo",
+      "description": "Instalação automática pelo repositório APT oficial e estável do Sublime HQ.",
+      "status": "catalogued",
+      "package": "sublime-text",
+      "desktop_id": "sublime_text.desktop"
+    },
+    {
+      "id": "bluegriffon",
+      "name": "BlueGriffon",
+      "category": "Web design",
+      "method": "assisted",
+      "description": "Projeto legado; sem instalador Linux atual confiável confirmado.",
+      "status": "assisted",
+      "download_page": "https://bluegriffon.org/",
+      "install_note": "BlueGriffon é um projeto legado. O JARVIS não deve baixar instaladores antigos de sites de terceiros sem validar assinatura e compatibilidade."
+    },
+    {
+      "id": "mysql-server",
+      "name": "MySQL Server",
+      "category": "Banco de dados",
+      "method": "apt",
+      "description": "Servidor de banco de dados; instalação exige autorização.",
+      "package": "mysql-server",
+      "status": "catalogued"
+    },
+    {
+      "id": "bluej",
+      "name": "BlueJ",
+      "category": "Desenvolvimento",
+      "method": "apt",
+      "description": "IDE Java educacional.",
+      "package": "bluej",
+      "status": "catalogued",
+      "desktop_id": "bluej.desktop"
+    },
+    {
+      "id": "geany",
+      "name": "Geany",
+      "category": "Desenvolvimento",
+      "method": "apt",
+      "description": "Editor/IDE leve.",
+      "package": "geany",
+      "status": "catalogued",
+      "desktop_id": "geany.desktop"
+    },
+    {
+      "id": "brave-browser",
+      "name": "Brave",
+      "category": "Ferramentas",
+      "method": "flatpak",
+      "description": "Navegador Brave instalado pelo Flathub; será usado para abrir os atalhos de sites.",
+      "flatpak_id": "com.brave.Browser",
+      "desktop_id": "com.brave.Browser.desktop"
+    },
+    {
+      "id": "codium",
+      "name": "VSCodium",
+      "category": "Desenvolvimento",
+      "method": "apt_repo",
+      "description": "Instalação pelo repositório oficial VSCodium (Ubuntu/Zorin x86_64).",
+      "status": "catalogued",
+      "package": "codium",
+      "desktop_id": "codium.desktop"
+    },
+    {
+      "id": "beekeeper-studio",
+      "name": "Beekeeper Studio",
+      "category": "Banco de dados",
+      "method": "flatpak",
+      "description": "Disponibilidade depende do catálogo Flatpak configurado.",
+      "flatpak_id": "io.beekeeperstudio.Studio",
+      "status": "catalogued",
+      "desktop_id": "io.beekeeperstudio.Studio.desktop"
+    },
+    {
+      "id": "postman",
+      "name": "Postman",
+      "category": "Desenvolvimento",
+      "method": "snap",
+      "description": "Disponibilidade depende do serviço Snap.",
+      "snap_id": "postman",
+      "status": "catalogued",
+      "desktop_id": "Postman.desktop"
+    },
+    {
+      "id": "antares-sql",
+      "name": "Antares SQL",
+      "category": "Banco de dados",
+      "method": "appimage",
+      "description": "Baixa o AppImage x86_64 da versão estável mais recente publicada pelo projeto.",
+      "status": "catalogued",
+      "github_latest": "https://api.github.com/repos/antares-sql/antares/releases/latest"
+    },
+    {
+      "id": "theia-ide",
+      "name": "Theia IDE",
+      "category": "Desenvolvimento",
+      "method": "appimage",
+      "description": "Baixa o AppImage Linux oficial do Eclipse Theia.",
+      "status": "catalogued",
+      "download_url": "https://www.eclipse.org/downloads/download.php?file=%2Ftheia%2Fide%2Flatest%2Flinux%2FTheiaIDE.AppImage&r=1"
+    },
+    {
+      "id": "unity-hub",
+      "name": "Unity Hub",
+      "category": "Simuladores",
+      "method": "appimage",
+      "description": "Baixa o AppImage oficial do Unity Hub para Linux x86_64.",
+      "status": "catalogued",
+      "download_url": "https://public-cdn.cloud.unity3d.com/hub/prod/UnityHub-x86_64.AppImage"
+    },
+    {
+      "id": "openoffice",
+      "name": "OpenOffice 4",
+      "category": "Escritório",
+      "method": "assisted",
+      "description": "Instalação assistida pelo portal oficial; pacote Linux precisa ser escolhido conforme arquitetura/idioma.",
+      "status": "assisted",
+      "download_page": "https://www.openoffice.org/pt-br/download/index.html",
+      "install_note": "O Apache OpenOffice publica pacotes Linux no portal oficial, mas a escolha do pacote depende da arquitetura e do idioma. Abra o portal oficial para selecionar o pacote correto."
+    }
+  ]
+}

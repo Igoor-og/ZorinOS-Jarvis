@@ -1,0 +1,7 @@
+{
+  "dark_mode": {
+    "schema": "org.gnome.desktop.interface",
+    "key": "color-scheme",
+    "value": "prefer-dark"
+  }
+}
