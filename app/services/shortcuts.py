@@ -89,6 +89,25 @@ def create_shortcut(name, command="", url="", icon="applications-internet", brow
     return _write_launcher(target, content)
 
 
+def create_shortcuts_bulk(items):
+    """Cria vários atalhos de uma vez, reportando cada resultado.
+
+    Um atalho já existente não é considerado falha e nunca é sobrescrito.
+    """
+    results = []
+    for item in items or []:
+        name = str(item.get("name", ""))
+        url = str(item.get("url", ""))
+        try:
+            path = create_shortcut(name, "", url)
+            results.append({"name": name, "ok": True, "path": str(path), "message": "criado"})
+        except FileExistsError:
+            results.append({"name": name, "ok": True, "path": "", "message": "já existia (mantido)"})
+        except Exception as exc:
+            results.append({"name": name, "ok": False, "path": "", "message": str(exc)})
+    return results
+
+
 def _desktop_candidates(item):
     candidates = []
     desktop_id = item.get("desktop_id")

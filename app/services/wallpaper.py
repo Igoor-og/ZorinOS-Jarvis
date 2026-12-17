@@ -1,3 +1,4 @@
+import os
 import shutil
 from pathlib import Path
 def process_image(source, destination, brightness=1.0, contrast=1.0, saturation=1.0, blur=0):
@@ -36,7 +37,11 @@ def capture_current_wallpaper(profile_dir=None):
     parsed = urllib.parse.urlparse(uri)
     if parsed.scheme != "file":
         raise RuntimeError("O papel atual não é um arquivo local acessível (pode ser um wallpaper dinâmico).")
-    source = Path(urllib.parse.unquote(parsed.path)).expanduser()
+    raw_path = urllib.parse.unquote(parsed.path)
+    # file:///C:/... (Windows) produz "/C:/..."; remove a barra inicial.
+    if os.name == "nt" and len(raw_path) > 2 and raw_path[0] == "/" and raw_path[2] == ":":
+        raw_path = raw_path[1:]
+    source = Path(raw_path).expanduser()
     if not source.is_file():
         raise FileNotFoundError(f"Arquivo do papel de parede não encontrado: {source}")
     dest_dir = profile / "wallpapers"

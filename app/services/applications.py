@@ -6,6 +6,7 @@ import tempfile
 import urllib.request
 import os
 import platform
+import re
 import tarfile
 from pathlib import Path
 
@@ -123,8 +124,10 @@ def _install_sublime_text(item):
 
 
 
-def _download(url, target, max_bytes=1024 * 1024 * 1024):
-    request = urllib.request.Request(url, headers={"User-Agent": "Zorin-JARVIS/3.0"})
+def _download(url, target, max_bytes=1024 * 1024 * 1024, expected_hash=None, hash_name="sha256"):
+    """Baixa com limite de tamanho e, se informado, valida o hash oficial."""
+    from app.core.security import hash_file
+    request = urllib.request.Request(url, headers={"User-Agent": "Zorin-JARVIS/4.1"})
     total = 0
     with urllib.request.urlopen(request, timeout=90) as response, open(target, "wb") as output:
         while True:
@@ -137,7 +140,36 @@ def _download(url, target, max_bytes=1024 * 1024 * 1024):
             output.write(chunk)
     if total == 0:
         raise ValueError("O servidor retornou um arquivo vazio.")
+    if expected_hash:
+        actual = hash_file(target, hash_name).lower()
+        if actual != str(expected_hash).strip().lower():
+            target.unlink(missing_ok=True)
+            raise ValueError(f"{hash_name.upper()} não confere. Download descartado por segurança.")
     return total
+
+
+def _install_github_deb(item, asset):
+    """Instala um .deb oficial publicado em um release do GitHub."""
+    url = str(asset.get("browser_download_url") or "")
+    if not url.startswith("https://"):
+        return {"ok": False, "message": "URL de download do .deb não é HTTPS."}
+    digest = str(asset.get("digest") or "")
+    expected_hash = digest.split(":", 1)[1].strip().lower() if digest.lower().startswith("sha256:") else None
+    name = Path(str(asset.get("name") or "pacote.deb")).name
+    install_dir = app_root() / "downloads"
+    install_dir.mkdir(parents=True, exist_ok=True)
+    target = install_dir / name
+    temp = target.with_name(target.name + ".download")
+    try:
+        _download(url, temp, expected_hash=expected_hash)
+        temp.replace(target)
+    except Exception as exc:
+        temp.unlink(missing_ok=True)
+        return {"ok": False, "message": f"Falha ao baixar/validar o pacote oficial: {exc}"}
+    result = install_local_file({"id": item.get("id", "")}, target)
+    if result.get("ok") and expected_hash:
+        result["message"] += "\nSHA-256 verificado pelo digest do GitHub."
+    return result
 
 
 def _install_appimage(item):
@@ -145,6 +177,8 @@ def _install_appimage(item):
     if platform.machine().lower() not in ("x86_64", "amd64"):
         return {"ok": False, "message": "Este instalador foi configurado para Linux x86_64. A arquitetura deste computador não é compatível."}
     url = item.get("download_url")
+    expected_hash = str(item.get("sha256") or "").strip().lower() or None
+    hash_source = "catálogo" if expected_hash else None
     if item.get("github_latest"):
         api = item["github_latest"]
         request = urllib.request.Request(api, headers={"User-Agent": "Zorin-JARVIS/3.0", "Accept": "application/vnd.github+json"})
@@ -154,18 +188,52 @@ def _install_appimage(item):
             assets = release.get("assets", [])
             asset = next((a for a in assets if a.get("name", "").lower().endswith(".appimage") and "arm" not in a.get("name", "").lower()), None)
             if not asset:
-                return {"ok": False, "message": "A versão mais recente não publicou um AppImage x86_64. Consulte a página oficial de downloads."}
+                # Lançamentos recentes podem trocar o AppImage por um .deb
+                # oficial. Instalamos esse pacote com o mesmo hash do GitHub.
+                deb = next((a for a in assets
+                            if a.get("name", "").lower().endswith(("x86_64.deb", "amd64.deb"))
+                            and "arm" not in a.get("name", "").lower()), None)
+                if deb and str(deb.get("browser_download_url", "")).startswith("https://"):
+                    return _install_github_deb(item, deb)
+                return {"ok": False, "message": "A versão mais recente não publicou um AppImage x86_64 nem um .deb x86_64. Consulte a página oficial de downloads."}
             url = asset.get("browser_download_url")
+            # A API do GitHub publica o digest SHA-256 do asset. Usamos esse
+            # valor como fonte do hash, sem fixar uma versão específica.
+            digest = str(asset.get("digest") or "")
+            if digest.lower().startswith("sha256:"):
+                candidate = digest.split(":", 1)[1].strip().lower()
+                if len(candidate) == 64:
+                    expected_hash = candidate
+                    hash_source = "GitHub (digest do asset)"
+                else:
+                    return {"ok": False, "message": "O GitHub publicou um digest inválido para o AppImage. Download abortado."}
         except Exception as exc:
             return {"ok": False, "message": f"Não consegui consultar a versão oficial mais recente: {exc}"}
     if not url or not url.startswith("https://"):
         return {"ok": False, "message": "URL oficial de download não configurada."}
+    if item.get("sha256_url") and not expected_hash:
+        from app.core.security import validate_https_url
+        sha_url = str(item["sha256_url"]).strip()
+        if not validate_https_url(sha_url):
+            return {"ok": False, "message": "sha256_url inválida (somente HTTPS)."}
+        try:
+            with urllib.request.urlopen(
+                urllib.request.Request(sha_url, headers={"User-Agent": "Zorin-JARVIS/4.1"}), timeout=30
+            ) as response:
+                checksum_text = response.read(4096).decode("utf-8", errors="replace")
+            match = re.search(r"[0-9a-fA-F]{64}", checksum_text)
+            if not match:
+                raise ValueError("Arquivo de checksum não contém um SHA-256 válido.")
+            expected_hash = match.group(0).lower()
+            hash_source = "arquivo SHA-256 oficial"
+        except Exception as exc:
+            return {"ok": False, "message": f"Não foi possível obter o SHA-256 oficial: {exc}"}
     install_dir = Path.home() / ".local" / "opt" / "zorin-jarvis"
     install_dir.mkdir(parents=True, exist_ok=True)
     target = install_dir / (item["id"] + ".AppImage")
     temp = target.with_suffix(".AppImage.download")
     try:
-        size = _download(url, temp)
+        size = _download(url, temp, expected_hash=expected_hash)
         with open(temp, "rb") as f:
             if f.read(4) != b"\x7fELF":
                 raise ValueError("O download não parece ser um executável Linux válido (ELF).")
@@ -174,7 +242,8 @@ def _install_appimage(item):
     except Exception as exc:
         temp.unlink(missing_ok=True)
         return {"ok": False, "message": f"Falha ao baixar/validar o instalador oficial: {exc}"}
-    return {"ok": True, "message": f"Aplicativo baixado e instalado no perfil do usuário ({size // (1024*1024)} MB).\nArquivo: {target}", "appimage_path": str(target)}
+    detail = f"\nSHA-256 verificado ({hash_source})." if expected_hash else "\nSem SHA-256 publicado: validado apenas o cabeçalho ELF."
+    return {"ok": True, "message": f"Aplicativo baixado e instalado no perfil do usuário ({size // (1024*1024)} MB).\nArquivo: {target}{detail}", "appimage_path": str(target)}
 
 
 def _install_vscodium(item):

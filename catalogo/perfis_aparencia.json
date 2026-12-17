@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "updated_at": null,
+  "_doc": "Perfis de aparência. 'builtin' são os perfis fornecidos pelo J.A.R.V.I.S.; 'custom' são salvos pelo usuário. Somente configurações suportadas pelo ambiente são aplicadas.",
+  "builtin": {
+    "Gamer": {
+      "theme": "dark",
+      "accent": "purple",
+      "icon_theme": "Yaru-dark",
+      "cursor": "Yaru",
+      "font": "Ubuntu 11",
+      "dock_autohide": true,
+      "dock_icon_size": 64,
+      "notes": "Tema escuro, destaque roxo e dock oculto para maximizar a área do jogo."
+    },
+    "Trabalho": {
+      "theme": "light",
+      "accent": "blue",
+      "icon_theme": "Yaru",
+      "cursor": "Yaru",
+      "font": "Ubuntu 10",
+      "dock_autohide": false,
+      "dock_icon_size": 48,
+      "notes": "Tema claro, contraste alto e dock sempre visível para produtividade."
+    },
+    "Minimalista": {
+      "theme": "light",
+      "accent": "slate",
+      "icon_theme": "Yaru",
+      "cursor": "Yaru",
+      "font": "Ubuntu 11",
+      "dock_autohide": true,
+      "dock_icon_size": 32,
+      "notes": "Menos distrações: dock oculto, ícones pequenos e cores neutras."
+    },
+    "Pessoal": {
+      "theme": "dark",
+      "accent": "teal",
+      "icon_theme": "Yaru-dark",
+      "cursor": "Yaru",
+      "font": "Ubuntu 11",
+      "dock_autohide": false,
+      "dock_icon_size": 56,
+      "notes": "Tema escuro com destaque azul-esverdeado e dock visível."
+    }
+  },
+  "custom": {}
+}

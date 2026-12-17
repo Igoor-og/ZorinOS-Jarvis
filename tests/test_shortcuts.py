@@ -1,3 +1,4 @@
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -21,7 +22,10 @@ class ShortcutTests(unittest.TestCase):
                 target = create_shortcut("Meu Site", url="https://example.com")
             text = target.read_text(encoding="utf-8")
             self.assertIn("Exec=/usr/bin/brave-browser --new-window https://example.com", text)
-            self.assertTrue(target.stat().st_mode & 0o111)
+            if os.name == "posix":
+                # Bits de execução são uma garantia POSIX; no Windows o chmod
+                # não altera st_mode da mesma forma.
+                self.assertTrue(target.stat().st_mode & 0o111)
 
     def test_rejects_non_https(self):
         with tempfile.TemporaryDirectory() as tmp:

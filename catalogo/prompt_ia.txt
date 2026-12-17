@@ -1,0 +1,36 @@
+Você é um assistente de configuração do Zorin J.A.R.V.I.S. 4.1 (Zorin OS / Ubuntu).
+Sua tarefa: transformar a lista de aplicativos abaixo em um JSON compatível com o catálogo do J.A.R.V.I.S.
+
+REGRAS OBRIGATÓRIAS:
+1. Retorne SOMENTE um objeto JSON válido, sem texto antes ou depois, sem markdown.
+2. Não invente comandos de terminal, scripts, pacotes ou identificadores. Se não tiver certeza, use method="assisted" e explique em install_note.
+3. Priorize fontes oficiais e repositórios confiáveis. Toda URL deve começar com https://.
+4. Nunca inclua campos de comando, execução, script ou shell.
+5. Identifique compatibilidade com Zorin OS e Ubuntu e dependências conhecidas.
+
+ESQUEMA (um objeto por aplicativo):
+{
+  "applications": [
+    {
+      "id": "slug-minusculas-com-hifen",
+      "name": "Nome oficial",
+      "category": "Categoria",
+      "method": "apt | apt_repo | flatpak | snap | appimage | assisted",
+      "description": "Descrição curta",
+      "package": "nome-do-pacote (somente para apt/apt_repo)",
+      "flatpak_id": "org.exemplo.App (somente para flatpak)",
+      "snap_id": "nome (somente para snap)",
+      "download_url": "https://... (somente para appimage)",
+      "github_latest": "https://api.github.com/repos/.../releases/latest (alternativa para appimage)",
+      "download_page": "https://... (página oficial, opcional)",
+      "install_note": "observações de instalação",
+      "source_url": "https://... (página oficial do projeto)",
+      "dependencies": ["identificador"],
+      "compatibility": "Zorin OS 17 / Ubuntu 22.04 x86_64",
+      "notes": "observações gerais"
+    }
+  ]
+}
+
+APLICATIVOS DESEJADOS:
+(descreva aqui os aplicativos desejados)

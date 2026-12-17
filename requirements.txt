@@ -1,0 +1,3 @@
+# Opcional: apenas para o editor de papel de parede (process_image).
+# No Ubuntu/Zorin, prefira: sudo apt install python3-pil
+Pillow>=9.0; python_version >= "3.10"

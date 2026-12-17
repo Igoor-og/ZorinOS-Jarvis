@@ -68,6 +68,79 @@ class InstallationTests(unittest.TestCase):
         self.assertEqual(command[:4], ["pkexec", "apt-get", "install", "-y"])
         self.assertEqual(len(command), 5)
 
+    def test_appimage_uses_github_digest_as_sha256(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        digest = "a" * 64
+        payload = {"assets": [{
+            "name": "App-x86_64.AppImage",
+            "browser_download_url": "https://github.com/exemplo/app/releases/download/v1/App.AppImage",
+            "digest": "sha256:" + digest,
+        }]}
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = json.dumps(payload).encode("utf-8")
+        with tempfile.TemporaryDirectory() as folder:
+            def fake_download(url, target, **kwargs):
+                Path(target).write_bytes(b"\x7fELF" + b"conteudo")
+                return 100
+
+            with patch.object(applications.Path, "home", return_value=Path(folder)), \
+                 patch.object(applications.urllib.request, "urlopen", return_value=response), \
+                 patch.object(applications, "_download", side_effect=fake_download) as download:
+                result = applications._install_appimage({
+                    "id": "app", "github_latest": "https://api.github.com/repos/exemplo/app/releases/latest"})
+        self.assertTrue(result["ok"])
+        self.assertEqual(download.call_args.kwargs["expected_hash"], digest)
+        self.assertIn("SHA-256 verificado", result["message"])
+
+    def test_appimage_uses_official_sha256_file(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder:
+            def fake_download(url, target, **kwargs):
+                Path(target).write_bytes(b"\x7fELF" + b"conteudo")
+                return 100
+
+            response = MagicMock()
+            response.__enter__.return_value.read.return_value = b"b" * 64
+            with patch.object(applications.Path, "home", return_value=Path(folder)), \
+                 patch.object(applications.urllib.request, "urlopen", return_value=response), \
+                 patch.object(applications, "_download", side_effect=fake_download) as download:
+                result = applications._install_appimage({
+                    "id": "app", "download_url": "https://exemplo.org/App.AppImage",
+                    "sha256_url": "https://exemplo.org/App.AppImage.sha256"})
+        self.assertTrue(result["ok"])
+        self.assertEqual(download.call_args.kwargs["expected_hash"], "b" * 64)
+
+    def test_appimage_falls_back_to_official_deb_with_digest(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        digest = "c" * 64
+        payload = {"assets": [{
+            "name": "App-linux_x86_64.deb",
+            "browser_download_url": "https://github.com/exemplo/app/releases/download/v1/App.deb",
+            "digest": "sha256:" + digest,
+        }]}
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = json.dumps(payload).encode("utf-8")
+        with tempfile.TemporaryDirectory() as folder:
+            def fake_download(url, target, **kwargs):
+                Path(target).write_bytes(b"fake-deb")
+                return 100
+
+            with patch.object(applications, "app_root", return_value=Path(folder)), \
+                 patch.object(applications.urllib.request, "urlopen", return_value=response), \
+                 patch.object(applications, "_download", side_effect=fake_download) as download, \
+                 patch.object(applications, "install_local_file",
+                              return_value={"ok": True, "message": "Pacote instalado."}) as local:
+                result = applications._install_appimage({
+                    "id": "app", "github_latest": "https://api.github.com/repos/exemplo/app/releases/latest"})
+        self.assertTrue(result["ok"])
+        self.assertEqual(download.call_args.kwargs["expected_hash"], digest)
+        self.assertTrue(local.called)
+
     def test_windows_exe_requires_wine(self):
         import tempfile
         from pathlib import Path

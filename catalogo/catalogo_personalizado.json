@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "updated_at": null,
+  "applications": [],
+  "removed_ids": [],
+  "_doc": "Catálogo do usuário. Adições, edições e remoções ficam aqui. catalogo.json é o catálogo original e nunca é alterado. Remover um aplicativo daqui NÃO desinstala o programa do computador."
+}
